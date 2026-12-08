@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camping Site Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Camping Site Dashboard</h1>
+  <p>ESP32 + Java + MySQL + Docker</p>
+</header>
+
+<main>
+  <section class="card hero">
+    <div id="badge" class="badge wait">CHECKING</div>
+    <p id="reason" class="reason">Connecting to the server...</p>
+    <p class="small">ESP32: <span id="esp" class="pill wait">UNKNOWN</span> <span id="updated"></span></p>
+  </section>
+
+  <section class="tiles">
+    <div class="card tile">
+      <h3>Temperature</h3>
+      <div id="tempVal" class="value">--</div>
+      <div class="small">Safe: 15 to 38 &deg;C</div>
+    </div>
+    <div class="card tile">
+      <h3>Humidity</h3>
+      <div id="humVal" class="value">--</div>
+      <div class="small">Safe: below 85 %</div>
+    </div>
+    <div class="card tile">
+      <h3>Rain</h3>
+      <div id="rainVal" class="value">--</div>
+      <div id="rainInfo" class="small">Limit: 2 hours</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Campsite availability</h2>
+    <div class="scroll">
+      <table id="grid"></table>
+    </div>
+    <p class="small"><span class="legend free">Free</span> <span class="legend taken">Booked</span></p>
+  </section>
+
+  <section class="card">
+    <h2>Book a campsite</h2>
+    <label>Camper name</label>
+    <input id="name" type="text" placeholder="Enter your name">
+    <label>Phone number</label>
+    <input id="phone" type="tel" placeholder="Enter your phone number">
+    <label>Campsite</label>
+    <select id="site"></select>
+    <label>Date</label>
+    <select id="day"></select>
+    <button id="bookBtn" disabled>Book</button>
+    <p id="msg"></p>
+  </section>
+
+  <details class="card">
+    <summary>Server settings</summary>
+    <div class="row">
+      <input id="api" type="text" placeholder="https://your-tunnel-link">
+      <button id="saveApi">Save</button>
+      <button id="resetApi" class="grey">Reset</button>
+    </div>
+  </details>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

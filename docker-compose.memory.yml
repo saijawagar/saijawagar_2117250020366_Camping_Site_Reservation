@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    container_name: camping-app
+    environment:
+      STORAGE: memory
+    ports:
+      - "8080:8080"
+
+  web:
+    image: nginx:alpine
+    container_name: camping-web
+    volumes:
+      - ./docs:/usr/share/nginx/html:ro
+    ports:
+      - "8081:80"
